@@ -53,6 +53,53 @@ details{background:#fff;border-radius:12px;padding:16px 20px;margin:10px 0}summa
 .tabs button{padding:11px 14px;border:0;background:transparent;border-radius:999px;color:var(--ink);font-weight:900;white-space:nowrap;cursor:pointer}.tabs button:hover{background:var(--stone)}.tabs button.sel{background:var(--ox);color:#fff}
 .confetti{position:fixed;top:-4vh;width:11px;height:16px;z-index:50;animation:conf 2.4s ease-in forwards}
 .note{background:#fff8e8;border-left:5px solid var(--gold);padding:16px;border-radius:8px;line-height:1.6}
+
+/* One face per screen: no page scroll, every view fits the viewport */
+html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;height:100dvh;touch-action:manipulation}
+.wrap{height:100dvh;overflow:hidden}
+.view{position:fixed;inset:0;overflow:hidden!important}
+section.view{height:100dvh;overflow:hidden!important;padding:16px 18px 82px}
+section.view.active{display:flex!important;flex-direction:column}
+header.view.active{display:flex!important;overflow:hidden!important}
+.hero{min-height:0;height:100dvh}
+.hero-in{padding:36px 20px 96px}
+.ring{width:44px;height:44px;font-size:20px}
+.kick{margin-top:12px;font-size:11px}
+h1{font-size:clamp(38px,8.5vh,84px);margin:10px 0}
+.hero p{font-size:clamp(16px,2.6vh,22px);margin:10px 0}
+.btn{padding:12px 20px}
+h2{font-size:clamp(26px,5vh,46px);margin:0 0 4px}
+.sub{font-size:15px;margin:4px 0}
+.card{padding:14px;margin-top:10px;overflow:hidden}
+.areas{gap:10px;margin-top:12px;flex:1;align-content:center}
+.area{padding:14px 8px}.area .ico{font-size:28px}.area b{margin:5px 0 2px}
+.woop{margin:8px 0;gap:8px}.woop div{padding:8px 4px;font-size:13px}.woop b{font-size:24px}
+#goalForm{flex:1;min-height:0}#goalForm .card{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;height:100%;align-content:start}
+#goalForm label{margin:2px 0;font-size:13px}
+#goalForm label:first-child,#goalForm p{grid-column:1/-1}
+#goalForm p{margin:4px 0 0}
+input,textarea,select{padding:9px 10px;border-radius:8px}
+textarea{min-height:36px;height:36px;resize:none}
+label{margin:8px 0 4px}
+.check{margin:10px 0;gap:8px}.check button{padding:12px 6px;font-size:16px}
+.leader{padding:6px 0;font-size:15px}
+.heat{gap:3px}
+#today h3{margin:8px 0 6px;font-size:17px}
+#todayGoal{font-size:22px!important}
+#feedback{margin:6px 0;font-size:15px!important}
+.chips{gap:6px}.chip{padding:7px 11px;font-size:13px}
+.note{padding:10px 12px;font-size:13px;line-height:1.4;margin:8px 0}
+.aff{font-size:clamp(19px,3.4vh,30px);line-height:1.35;margin:6px 0 12px}
+.play{width:64px;height:64px;font-size:26px}
+pre{padding:12px;font-size:13px;line-height:1.45;margin:8px 0;max-height:36vh;overflow:hidden}
+details{padding:9px 14px;margin:6px 0}
+summary{font-size:16px}
+details p{margin:6px 0 2px;font-size:14px;line-height:1.35}
+#why footer{display:none}
+.tabs{bottom:10px;padding:5px;max-width:98vw;overflow:hidden}
+.tabs button{padding:9px 8px;font-size:12.5px}
+@media(max-height:620px){.woop{display:none}h2{font-size:24px}.card{padding:10px}textarea{height:30px;min-height:30px}input,select{padding:7px 9px}.area{padding:9px 6px}.hero-in{padding-bottom:86px}}
 </style></head><body>
 <header class="hero view active" id="home"><div class="orb" style="width:130px;height:130px;top:12%;right:10%"></div><div class="orb" style="width:60px;height:60px;top:34%;right:26%;animation-delay:1.2s"></div>
 <div class="hero-in"><div class="ring">◎</div><div class="kick">Evidence · Witness · Follow-through</div>
@@ -225,6 +272,13 @@ $('play').onclick=()=>{
   setTimeout(()=>{if(playing)stopAll()},totalMs+6000);
  }else setTimeout(stopAll,totalMs+800);
 };
+
+/* No-scroll lock + one science card open at a time so Why fits one screen */
+document.addEventListener('touchmove',e=>{if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))e.preventDefault()},{passive:false});
+document.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
+document.querySelectorAll('#why details').forEach(d=>d.addEventListener('toggle',()=>{
+ if(d.open)document.querySelectorAll('#why details').forEach(o=>{if(o!==d)o.open=false})}));
+
 render();
 
 /* Single-screen navigation: only one view visible; tap a tab to change screen */
